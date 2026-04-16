@@ -14,58 +14,53 @@ This project demonstrates how analytics engineering skills translate into real r
 - Realistic retail behavior (seasonality, store tiers, SKU popularity)
 
 ## Data Model (Initial Version)
-erDiagram
-
-    PRODUCT_MASTER {
-        string SKU
-        string Category
-        string Subcategory
-        string Gender
-        float Price
-    }
-
-    STORE_MASTER {
-        string Store_ID
-        string Country
-        string City
-        string Region
-        string Tier
-    }
-
-    CALENDAR {
-        date Date
-        int Year
-        int Month
-        int Week
-        string Weekday
-        string Season
-    }
-
-    SALES_TRANSACTIONS {
-        date Date
-        string Store_ID
-        string SKU
-        int Quantity
-        float Price
-    }
-
-    ENRICHED_SALES {
-        date Date
-        string Store_ID
-        string SKU
-        string Category
-        string Region
-        int Quantity
-        float Revenue
-    }
-
-    PRODUCT_MASTER ||--o{ SALES_TRANSACTIONS : "SKU"
-    STORE_MASTER ||--o{ SALES_TRANSACTIONS : "Store_ID"
-    CALENDAR ||--o{ SALES_TRANSACTIONS : "Date"
-
-    PRODUCT_MASTER ||--o{ ENRICHED_SALES : "SKU"
-    STORE_MASTER ||--o{ ENRICHED_SALES : "Store_ID"
-    CALENDAR ||--o{ ENRICHED_SALES : "Date"
+                 ┌───────────────────────┐
+                 │     PRODUCT_MASTER    │
+                 │-----------------------│
+                 │ SKU_ID                │
+                 │ Category              │
+                 │ Subcategory           │
+                 │ Gender                │
+                 │ Price                 │
+                 └─────────┬─────────────┘
+                           │
+                           │
+┌───────────────────────┐  │   ┌───────────────────────┐
+│     STORE_MASTER      │  │   │       CALENDAR        │
+│-----------------------│  │   │-----------------------│
+│ Store_ID              │  │   │ Date                  │
+│ Country               │  │   │ Year                  │
+│ City                  │  │   │ Month                 │
+│ Region                │  │   │ Week                  │
+│ Tier                  │  │   │ Weekday               │
+└─────────┬─────────────┘  │   │ Season                │
+          │                │   └─────────┬─────────────┘
+          │                │             │
+          └──────────┬─────┴────────────┘
+                     │
+                     ▼
+           ┌───────────────────────────────┐
+           │       SALES_TRANSACTIONS      │
+           │-------------------------------│
+           │ Transaction_ID                │
+           │ Date                          │
+           │ Store_ID                      │
+           │ SKU_ID                        │
+           │ Quantity                      │                     
+           └───────────┬──────────────────┘
+                       │  enriched into
+                       ▼
+           ┌───────────────────────────────┐
+           │        ENRICHED_SALES         │
+           │-------------------------------│
+           │                               │
+           │                              │
+           │                               │
+           │                               │
+           │                               │
+           │                               │
+           │                               │
+           └───────────────────────────────┘
 
 ## 📊 Google Sheets Samples
 
