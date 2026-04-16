@@ -1,0 +1,19 @@
+Store_ID,Store_Name,Country,City,Region,Store_Type,Tier
+DE-BER-KUD,Kurfuerstendamm,Germany,Berlin,EMEA,Flagship,1
+DE-BER-MOB,Mall of Berlin,Germany,Berlin,EMEA,Mall,2
+DE-MUC-MAR,Marienplatz,Germany,Munich,EMEA,Flagship,1
+DE-MUC-GAR,Garching,Germany,Munich,EMEA,Suburban,3
+DE-HAM-JUN,Jungfernstieg,Germany,Hamburg,EMEA,Mall,2
+DE-BER-SUB1,Kreuzberg,Germany,Berlin,EMEA,Suburban,3
+IT-MIL-VEM,Vittorio Emanuele,Italy,Milan,EMEA,Flagship,1
+IT-ROM-VDC,Via del Corso,Italy,Rome,EMEA,Mall,2
+IT-FLR-VRM,Via Roma,Italy,Florence,EMEA,Mall,2
+IT-MIL-SSG,Sesto San Giovanni,Italy,Milan,EMEA,Suburban,3
+FR-PAR-CEY,Champs-Elysees,France,Paris,EMEA,Flagship,1
+FR-PAR-LDF,La Defense,France,Paris,EMEA,Mall,2
+FR-PAR-BLB,Boulogne-Billancourt,France,Paris,EMEA,Suburban,3
+FR-LYO-RDR,Rue de la Republique,France,Lyon,EMEA,Mall,2
+UK-LON-RST,Regent Street,UK,London,EMEA,Flagship,1
+UK-LON-OST,Oxford Street,UK,London,EMEA,Mall,2
+UK-MAN-TFC,Trafford Centre,UK,Manchester,EMEA,Mall,2
+UK-MAN-EXC,Exchange Square,UK,Manchester,EMEA,Mall,2
